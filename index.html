@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111020"><title>Taskcade</title><link rel="stylesheet" href="style.css"></head><body>
+<header><a href="./" class="logo"><span>▣</span> TASKCADE</a><nav role="tablist" aria-label="Arcade navigation"><button class="selected" id="arcade-tab" role="tab" aria-controls="arcade-view" aria-selected="true" tabindex="0">▥ <span>THE ARCADE</span></button><button id="tasks-tab" role="tab" aria-controls="tasks-view" aria-selected="false" tabindex="-1">≡ <span>MY TASKS</span> <b id="task-count">0</b></button><button id="prizes-tab" role="tab" aria-controls="shop-view" aria-selected="false" tabindex="-1">♜ <span>PRIZE SHOP</span></button></nav><div class="hud"><button id="streak" aria-haspopup="dialog"><span class="fire" aria-hidden="true"></span><b id="days">0</b></button><span title="Tokens" class="token">◉ <b id="tokens">0</b></span><span title="Tickets" class="ticket">▰ <b id="tickets">0</b></span><button id="sound" aria-label="Enable sound" aria-pressed="false">♪<span class="mute-slash">/</span></button></div></header>
+<main><section id="arcade-view" role="tabpanel" aria-labelledby="arcade-tab" tabindex="0"><div class="game-heading"><div><h1 id="game-title">Claw machine</h1></div><button class="help-button" id="help">HOW TO PLAY <b>?</b></button></div>
+<div class="game-picker" role="group" aria-label="Choose a game">
+ <button type="button" data-game="claw" aria-pressed="true" aria-controls="claw-panel"><span aria-hidden="true">♧</span> Claw machine</button>
+ <button type="button" data-game="darts" aria-pressed="false" aria-controls="darts-panel"><span aria-hidden="true">◎</span> Balloon darts</button>
+ <button type="button" data-game="wheel" aria-pressed="false" aria-controls="wheel-panel"><span aria-hidden="true">◉</span> Prize wheel</button>
+</div>
+<section id="claw-panel" class="cabinet" aria-label="Interactive claw machine">
+<div class="marquee"><span class="marquee-star">✦</span><div><h2>QUEST <span>CLAW</span></h2></div><span class="marquee-star">✦</span></div><div class="screen-bezel"><div class="screen-top"><span><i></i> <b id="machine-count">0</b> QUESTS LOADED</span><span id="score">WINS 000</span></div><div class="game-screen"><canvas id="game" width="960" height="440" tabindex="0" aria-label="Use the left and right arrow keys or A and D to aim the claw at a capsule, then press Space to drop it."></canvas><div class="scanlines"></div><div class="screen-caption" id="screen-caption">AIM AT A CAPSULE</div><div class="empty-overlay" id="empty" hidden><strong>NO TASKS LOADED</strong><span>Add a task below to stock the machine.</span></div></div><div class="screen-bottom"><span>← → MOVE &nbsp; / &nbsp; SPACE TO DROP</span></div></div><div class="console"><div class="move-controls"><button id="left" aria-label="Move claw left">◀</button><div class="stick" aria-hidden="true"><i></i><b></b></div><button id="right" aria-label="Move claw right">▶</button><span>MOVE THE CLAW</span></div><div class="console-message"><span id="status" role="status" aria-live="polite">READY</span><small id="substatus">Aim for a capsule, then drop the claw to reveal your task.</small></div><div class="drop-wrap"><button id="drop">DROP <span>↓</span></button><small>PRESS SPACE</small></div></div><div class="cabinet-foot"><span>TASKCADE SYSTEMS © 2026</span><div class="chute"><i></i><span>PRIZE OUT</span></div></div></section>
+<section id="darts-panel" class="cabinet extra-cabinet darts-cabinet" aria-label="Balloon darts game" hidden>
+ <div class="marquee"><span class="marquee-star" aria-hidden="true">◎</span><h2>BALLOON <span>DARTS</span></h2><span class="marquee-star" aria-hidden="true">◎</span></div>
+ <div class="screen-bezel">
+  <div class="extra-hud"><span id="darts-count">0 balloons</span><span id="darts-record">0 hits / 0 throws</span></div>
+  <div class="extra-screen"><canvas id="darts-game" width="960" height="520" tabindex="0" aria-label="Balloon darts. Move the pointer to aim and click or tap to throw. You can also aim with the arrow keys or W A S D and press Space to throw."></canvas><div class="scanlines"></div><div class="extra-empty" id="darts-empty" hidden>No tasks are queued. Add a task below to play.</div></div>
+ </div>
+ <div class="extra-console"><div class="extra-instructions"><p id="darts-status" role="status" aria-live="polite">Aim at a moving balloon, then click or tap to throw.</p><span>Arrow keys or W A S D to aim · Space to throw</span></div><button id="throw-dart" class="game-action">THROW DART</button></div>
+</section>
+<section id="wheel-panel" class="cabinet extra-cabinet wheel-cabinet" aria-label="Prize wheel game" hidden>
+ <div class="marquee"><span class="marquee-star" aria-hidden="true">✦</span><h2>PRIZE <span>WHEEL</span></h2><span class="marquee-star" aria-hidden="true">✦</span></div>
+ <div class="screen-bezel">
+  <div class="extra-hud"><span id="wheel-count">0 tasks</span><span id="wheel-readout">READY</span></div>
+  <div class="extra-screen"><canvas id="wheel-game" width="960" height="560" tabindex="0" aria-label="Prize wheel. Hold Space or the spin button to charge, then release to spin. The segment under the top pointer selects your task."></canvas><div class="scanlines"></div><div class="extra-empty" id="wheel-empty" hidden>No tasks are queued. Add a task below to play.</div></div>
+ </div>
+ <div class="extra-console"><div class="extra-instructions"><p id="wheel-status" role="status" aria-live="polite">Hold the button or Space to charge, then release to spin.</p><div class="power-row"><span>POWER</span><div id="wheel-power" class="power-track" role="progressbar" aria-label="Spin power" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div></div><button id="spin-wheel" class="game-action">HOLD TO SPIN</button></div>
+</section>
+<form id="add-form" class="task-loader"><span class="loader-icon">＋</span><label class="sr-only" for="task-input">New task</label><input id="task-input" placeholder="Enter a task…" maxlength="100" required autocomplete="off"><label class="sr-only" for="category">Category</label><select id="category"><option value="school">School</option><option value="clubs">Clubs</option><option value="personal">Personal</option><option value="sports">Sports</option></select><button type="submit">ADD QUEST <span>↵</span></button></form><div class="under-game"><button id="active-button" hidden>VIEW QUEST</button></div></section><section id="tasks-view" class="page-panel" role="tabpanel" aria-labelledby="tasks-tab" tabindex="0" hidden><h2 id="tasks-heading">YOUR QUESTS</h2><ul id="task-list"></ul><button class="primary" id="add-more">＋ ADD ANOTHER QUEST</button></section><section id="shop-view" class="page-panel" role="tabpanel" aria-labelledby="prizes-tab" tabindex="0" hidden><h2 id="shop-heading">THE PRIZE SHOP</h2><p class="dialog-copy">Cabinet themes cost tickets. Each completed task adds 20 tickets to your balance.</p><section class="freeze-shop">
+ <div><h3>❄ Streak freeze</h3><p>Each freeze automatically covers one missed day from the date you buy it. Your streak stays at the same number until you complete another task.</p>
+ <strong id="inventory" role="status"></strong></div>
+ <button id="buy-freeze" class="primary">Buy for 20 tickets</button>
+</section>
+<h3>Cabinet themes</h3><div id="themes">
+</div><h3>YOUR TROPHIES</h3><div id="trophies"></div></section></main>
+<dialog id="quest-dialog" aria-labelledby="quest-heading"><button class="close" aria-label="Close quest pop-up" data-close>×</button><div class="dialog-eyebrow" id="quest-label">CAPSULE CAPTURED!</div><div class="quest-orb" aria-hidden="true"><span>★</span></div><h2 id="quest-heading">YOUR QUEST</h2><p id="quest-title" class="quest-title"></p><div class="quest-rewards"><span>◉ +10 TOKENS</span><span>▰ +20 TICKETS</span></div><button class="primary" id="complete">✓ MARK COMPLETE</button><button class="secondary" id="start">CLOSE</button><button class="text-button" id="reroll">Put it back · 5 tokens</button></dialog>
+
+
+<dialog id="help-dialog" aria-labelledby="help-heading"><button class="close" aria-label="Close instructions" data-close>×</button><h2 id="help-heading">HOW TO PLAY</h2><ol class="instructions">
+ <li><b>ADD TASKS</b><p>All three games use the same task queue. Add a task below the game, or manage your queue in My Tasks.</p></li>
+ <li><b>CLAW MACHINE</b><p>Hold the left or right arrow key, A or D, or the on-screen controls to move. Press Space or DROP to catch a capsule.</p></li>
+ <li><b>BALLOON DARTS</b><p>Move the pointer to aim, then click or tap to throw a dart. The balloons move during the dart’s flight. You can also aim with the arrow keys or W A S D and press Space to throw. Misses do not cost tokens.</p></li>
+ <li><b>PRIZE WHEEL</b><p>Hold the spin button or Space to charge and release to spin. The wheel slows down until one segment stops beneath the pointer. Each segment contains a task.</p></li>
+ <li><b>COMPLETE A TASK</b><p>The selected task opens in a pop-up. After finishing it, select Mark complete to receive 10 tokens and 20 tickets. You can keep one task active at a time. Returning it to the queue costs 5 tokens.</p></li>
+</ol>
+<button class="primary" data-close>CLOSE</button></dialog>
+<dialog id="win-dialog" aria-labelledby="win-heading"><div id="win-art" class="win-star">★</div><h2 id="win-heading">QUEST COMPLETE!</h2><div id="streak-win" hidden><strong id="day-gain"></strong><div class="week" id="win-week"></div><div id="bonus"></div></div><div class="quest-rewards"><span>◉ +10 TOKENS</span><span>▰ +20 TICKETS</span></div><section id="first-flame" hidden>
+ <h3>How your flame works</h3>
+ <p>Your first task each day adds one day to your streak. Every completed task earns 10 tokens and 20 tickets, even if your flame is already lit.</p>
+ <p>You can spend 5 tokens to return a task to the queue. In the Prize Shop, 20 tickets buy a freeze that automatically protects one missed day. Tickets also unlock cabinet themes.</p>
+ <p>At 3, 7, 14 and 30 days, you earn one-time ticket bonuses. Select the flame to see the amounts and your weekly calendar.</p>
+</section>
+<button class="primary" data-close>BACK TO THE ARCADE →
+</button></dialog>
+<dialog id="streak-dialog" aria-labelledby="streak-heading">
+ <button class="close" aria-label="Close streak details" data-close>×</button>
+ <div class="fire big-fire" aria-hidden="true"></div>
+ <h2 id="streak-heading">Daily streak</h2>
+ <p id="personal-best"></p>
+ <div id="week" class="week"></div>
+ <p class="dialog-copy">Your first completed task each day extends your streak. A snowflake marks a missed day covered by a freeze. Without a freeze, a missed day resets your streak but keeps your rewards and personal best.</p>
+ <p id="freeze-count"></p><h3>Milestone rewards</h3>
+ <div id="milestones"></div>
+ <p class="dialog-copy">Each bonus is added automatically the first time you reach that streak.</p>
+ <label class="effects"><input type="checkbox" id="effects"> Animate streak celebrations</label>
+</dialog>
+<div id="toast"
+ role="status" aria-live="polite"></div><script src="app.js"></script><script src="games.js"></script></body></html>
